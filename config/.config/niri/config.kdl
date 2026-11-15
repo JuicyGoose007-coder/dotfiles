@@ -15,4 +15,4 @@ include "sections/environment.kdl"
 include "sections/workspaces.kdl"
 include "sections/misc.kdl"
 
-include "noctalia.kdl"
+include "catppuccin-mocha.kdl"
