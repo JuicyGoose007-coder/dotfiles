@@ -56,8 +56,8 @@ echo ":: Live config: $conf ($entries OS entries -- these are not modified)"
   echo "!! $src/$palette.conf is missing."
   exit 1
 }
-[[ -r "$src/sushi.jpg" ]] || {
-  echo "!! $src/sushi.jpg is missing."
+[[ -r "$src/3d-model.jpg" ]] || {
+  echo "!! $src/3d-model.jpg is missing."
   exit 1
 }
 
@@ -127,8 +127,8 @@ echo ":: Theme written ($new_entries OS entries intact)"
 
 # --- wallpaper -------------------------------------------------------------
 # NEVER put a limine.conf in $esp/limine/ -- it shadows the real config.
-sudo install -Dm644 "$src/sushi.jpg" "$esp/limine/sushi.jpg"
-echo ":: Wallpaper installed at $esp/limine/sushi.jpg"
+sudo install -Dm644 "$src/3d-model.jpg" "$esp/limine/3d-model.jpg"
+echo ":: Wallpaper installed at $esp/limine/3d-model.jpg"
 
 # --- re-enroll: with enrollment on, an edited config will not boot ---------
 if sudo grep -rqs '^[[:space:]]*ENABLE_ENROLL_LIMINE_CONFIG=["'\'']\?yes' \
