@@ -18,6 +18,7 @@ unalias zi 2>/dev/null || true
 
 export EDITOR="nvim"
 export VISUAL="nvim"
+export NVIM_APPNAME="lazyvim"
 export COLORTERM="truecolor"
 
 # ============================================================================
@@ -190,6 +191,7 @@ alias reload='exec zsh'
 # Programs
 alias nv='nvim'
 alias lv='NVIM_APPNAME=lazyvim nvim'
+alias nvold='NVIM_APPNAME=nvim nvim'
 alias rb='reboot'
 alias wm='wiremix'
 

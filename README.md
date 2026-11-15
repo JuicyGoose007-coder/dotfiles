@@ -183,4 +183,6 @@ Captured because a package list alone cannot rebuild these:
 
 Neovim config — that lives in its own repo,
 [minimalish-nvim](https://github.com/JuicyGoose007-coder/minimalish-nvim), and
-is symlinked in from `~/Projects/nvim`.
+is symlinked in from `~/Projects/nvim`. The default `nvim` is the LazyVim
+config in `~/.config/lazyvim` (`NVIM_APPNAME=lazyvim`); `nvold` opens the
+minimalish one.
