@@ -142,31 +142,15 @@ time_format = "{:%I:%M %p}"
     transparency_mode = "soft"
 
 [theme]
-builtin = "Gruvbox"
+builtin = "Catppuccin"
 community_palette = "GruvboxAlt"
 mode = "dark"
-source = "wallpaper"
+source = "builtin"
 wallpaper_scheme = "faithful"
 
     [theme.templates]
-    builtin_ids = [ "alacritty", "btop", "gtk3", "gtk4", "ghostty", "hyprland", "kitty", "niri", "starship" ]
-    community_ids = [
-        "claude-code",
-        "brave",
-        "pywalfox",
-        "pywalfox-beta4",
-        "zen-browser",
-        "obsidian",
-        "steam",
-        "fuzzel",
-        "fastfetch",
-        "zellij",
-        "bat",
-        "fzf",
-        "herdr",
-        "lazygit",
-        "yazi"
-    ]
+    builtin_ids = []
+    community_ids = []
 
 [wallpaper]
 directory = "/home/juicygoose007/Pictures/wallpapers"

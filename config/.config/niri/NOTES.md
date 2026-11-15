@@ -43,4 +43,4 @@ Its start time must be *after* the package change.
 `config.kdl` is only a list of includes. Real settings live in `sections/`.
 All included files are watched, so editing any of them live-reloads niri — no
 restart. Include **order matters**: window-rule / output / workspace entries stack in
-order, and `noctalia.kdl` must stay last so its theme colors win.
+order, and `catppuccin-mocha.kdl` must stay last so its theme colors win.

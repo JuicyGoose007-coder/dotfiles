@@ -109,8 +109,9 @@ if command -v fzf >/dev/null 2>&1; then
     # export FZF_DEFAULT_OPTS="$FZF_THEME"
     # export FM_FZF_COLORS="$FZF_THEME"
 
-    # Noctalia (regenerated from the wallpaper)
-    [[ -r ~/.config/fzf/themes/noctalia.sh ]] && source ~/.config/fzf/themes/noctalia.sh
+    # Catppuccin Mocha (manually maintained)
+    fzf_theme_opts="--color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8,fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc,marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8"
+    export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS $fzf_theme_opts"
     export FM_FZF_COLORS="$fzf_theme_opts"
     zstyle ':fzf-tab:*' use-fzf-default-opts yes
 
@@ -325,5 +326,5 @@ eval "$(starship init zsh)"
      fi
  fi
 
-# export BAT_THEME="gruvbox-dark"
+export BAT_THEME="Catppuccin Mocha"
 

@@ -15,6 +15,4 @@ include "sections/environment.kdl"
 include "sections/workspaces.kdl"
 include "sections/misc.kdl"
 
-// Noctalia writes this file itself (theme colors).
-// It MUST stay last so its layout colors override sections/layout.kdl.
 include "noctalia.kdl"

@@ -12,21 +12,21 @@
       "right": 3
     },
     "color": {
-      "1": "#6396e4",
-      "2": "#6b5cd6"
+      "1": "#89b4fa",
+      "2": "#cba6f7"
     }
   },
   "display": {
     "separator": " ",
     "color": {
-      "keys": "#6796e4",
-      "title": "#6b5cd6"
+      "keys": "#89b4fa",
+      "title": "#cba6f7"
     },
     "percent": {
       "color": {
-        "green": "#a666cc",
-        "yellow": "#93b4ec",
-        "red": "#fd4663"
+        "green": "#a6e3a1",
+        "yellow": "#f9e2af",
+        "red": "#f38ba8"
       }
     }
   },

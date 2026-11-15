@@ -14,8 +14,8 @@
 
         focus-ring {
             width 3
-            active-color "#b593cd"
-            inactive-color "#505050"
+            active-color "#cba6f7"
+            inactive-color "#45475a"
         }
 
         shadow {
