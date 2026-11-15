@@ -4,12 +4,13 @@
 binds {
 
     // ─── Applications ───
-    MOD+RETURN                          hotkey-overlay-title="Open Terminal: kitty" { spawn-sh "kitty"; }
+    MOD+RETURN                          hotkey-overlay-title="Open Terminal: ghostty" { spawn-sh "ghostty"; }
     MOD+D                               hotkey-overlay-title="Open App Launcher: fuzzel" { spawn-sh "fuzzel"; }
     MOD+B                               hotkey-overlay-title="Open Browser: firefox" { spawn-sh "firefox"; }
     MOD+Z                               hotkey-overlay-title="Open Browser: zen-browser" { spawn-sh "zen-browser"; }
     MOD+T                               hotkey-overlay-title="Toggle Opacity" { toggle-window-rule-opacity; }
-    MOD+S                               hotkey-overlay-title="Open rovefm" { spawn "kitty" "-e" "rovefm"; }
+    MOD+S                               hotkey-overlay-title="Open rovefm" { spawn "ghostty" "-e" "zsh" "-ic" "rovefm"; }
+    MOD+Y                               hotkey-overlay-title="Open yazi" { spawn "ghostty" "-e" "yazi"; }
 
     
     // Please choose your own file manager
