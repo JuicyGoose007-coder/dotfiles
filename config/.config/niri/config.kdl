@@ -16,3 +16,6 @@ include "sections/workspaces.kdl"
 include "sections/misc.kdl"
 
 include "catppuccin-mocha.kdl"
+
+
+include "noctalia.kdl"

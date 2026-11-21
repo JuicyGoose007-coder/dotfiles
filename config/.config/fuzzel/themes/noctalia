@@ -4,12 +4,12 @@
 [colors]
 background=1e1e2eCC
 text=cdd6f4ff
-prompt=fab387ff
-placeholder=94e2d5ff
+prompt=b4befeff
+placeholder=89dcebff
 input=cba6f7ff
-match=94e2d5ff
+match=89dcebff
 selection=cba6f780
 selection-text=cdd6f4ff
-selection-match=11111bff
-counter=fab387ff
+selection-match=1e1e2eff
+counter=b4befeff
 border=cba6f7ff

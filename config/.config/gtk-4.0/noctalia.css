@@ -9,13 +9,13 @@
 
 @define-color accent_color #cba6f7;
 @define-color accent_bg_color #cba6f7;
-@define-color accent_fg_color #11111b;
+@define-color accent_fg_color #1e1e2e;
 
 @define-color destructive_bg_color #f38ba8;
-@define-color destructive_fg_color #11111b;
+@define-color destructive_fg_color #1e1e2e;
 
 @define-color error_bg_color #f38ba8;
-@define-color error_fg_color #11111b;
+@define-color error_fg_color #1e1e2e;
 
 @define-color window_bg_color #1e1e2e;
 @define-color window_fg_color #cdd6f4;
@@ -62,13 +62,13 @@
 :root {
     --accent-color: #cba6f7;
     --accent-bg-color: #cba6f7; 
-    --accent-fg-color: #11111b;
+    --accent-fg-color: #1e1e2e;
 
     --destructive-bg-color: #f38ba8;
-    --destructive-fg-color: #11111b;
+    --destructive-fg-color: #1e1e2e;
 
     --error-bg-color: #f38ba8;
-    --error-fg-color: #11111b;
+    --error-fg-color: #1e1e2e;
     --error-color: #f38ba8;
 
     --window-bg-color: #1e1e2e;
@@ -98,13 +98,13 @@
     --sidebar-backdrop-color: @window_bg_color;
     --sidebar-border-color: @window_bg_color;
 
-    --warning-bg-color: #415860;
-    --warning-fg-color: #94e2d5;
-    --warning-color: #94e2d5;
+    --warning-bg-color: #3e5766;
+    --warning-fg-color: #89dceb;
+    --warning-color: #89dceb;
 
-    --success-color: #fab387;
-    --success-bg-color: #604a48;
-    --success-fg-color: #fab387;
+    --success-color: #b4befe;
+    --success-bg-color: #4b4e6c;
+    --success-fg-color: #b4befe;
     
     --shade-color: rgba(0, 0, 0, 0.36);
 }
