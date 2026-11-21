@@ -4,6 +4,8 @@
 // Noctalia provides the bar, notifications, wallpaper, polkit agent and lock screen.
 spawn-at-startup "noctalia"
 spawn-at-startup "vesktop"
-spawn-sh-at-startup "sleep 1 && steam -no-browser"
+// Steam's updater window races its own relaunch if the session isn't ready yet,
+// then the relaunch sees the updater's PID and quits as "already running".
+spawn-sh-at-startup "sleep 5 && steam"
 spawn-sh-at-startup "niri msg action focus-workspace Main && kitty"
 spawn-sh-at-startup "~/scripts/niri-auto-width.sh"
