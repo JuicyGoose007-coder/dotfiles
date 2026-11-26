@@ -7,5 +7,5 @@ spawn-at-startup "vesktop"
 // Steam's updater window races its own relaunch if the session isn't ready yet,
 // then the relaunch sees the updater's PID and quits as "already running".
 spawn-sh-at-startup "sleep 5 && steam"
-spawn-sh-at-startup "niri msg action focus-workspace Main && kitty"
+spawn-sh-at-startup "niri msg action focus-workspace Main && ghostty"
 spawn-sh-at-startup "~/scripts/niri-auto-width.sh"
