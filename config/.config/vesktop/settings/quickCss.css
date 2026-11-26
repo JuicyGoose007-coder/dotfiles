@@ -1,0 +1,37 @@
+/* Darker background for Discord.
+   Change the 4 colors below to taste: darkest -> lightest. */
+:root {
+  /* Catppuccin Mocha, matching Ghostty (background = #1e1e2e) */
+  --my-bg-1: #11111b; /* crust:    server list, title bar */
+  --my-bg-2: #181825; /* mantle:   channel list, member list */
+  --my-bg-3: #1e1e2e; /* base:     chat area (same as Ghostty) */
+  --my-bg-4: #313244; /* surface0: text box, cards, popups */
+}
+
+.theme-dark,
+.visual-refresh.theme-dark {
+  /* Older Discord color names */
+  --background-tertiary: var(--my-bg-1) !important;
+  --background-secondary-alt: var(--my-bg-1) !important;
+  --background-secondary: var(--my-bg-2) !important;
+  --background-primary: var(--my-bg-3) !important;
+  --background-floating: var(--my-bg-4) !important;
+  --channeltextarea-background: var(--my-bg-4) !important;
+  --modal-background: var(--my-bg-3) !important;
+  --modal-footer-background: var(--my-bg-2) !important;
+
+  /* Newer ("visual refresh") Discord color names */
+  --background-base-lowest: var(--my-bg-1) !important;
+  --background-base-lower: var(--my-bg-2) !important;
+  --background-base-low: var(--my-bg-2) !important;
+  --bg-base-tertiary: var(--my-bg-1) !important;
+  --bg-base-secondary: var(--my-bg-2) !important;
+  --bg-base-primary: var(--my-bg-3) !important;
+  --chat-background-default: var(--my-bg-3) !important;
+  --background-surface-high: var(--my-bg-4) !important;
+  --background-surface-higher: var(--my-bg-4) !important;
+  --background-surface-highest: var(--my-bg-4) !important;
+  --bg-surface-raised: var(--my-bg-4) !important;
+  --bg-surface-overlay: var(--my-bg-4) !important;
+  --input-background: var(--my-bg-4) !important;
+}
