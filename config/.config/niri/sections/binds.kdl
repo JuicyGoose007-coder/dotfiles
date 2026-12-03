@@ -11,13 +11,14 @@ binds {
     MOD+T                               hotkey-overlay-title="Toggle Opacity" { toggle-window-rule-opacity; }
     MOD+S                               hotkey-overlay-title="Open rovefm" { spawn "ghostty" "-e" "zsh" "-ic" "rovefm"; }
     MOD+Y                               hotkey-overlay-title="Open yazi" { spawn "ghostty" "-e" "yazi"; }
+    MOD+A                               hotkey-overlay-title="Scratchpad Terminal" { spawn "ghostty" "--class=com.scratchpad"; }
 
     
     // Please choose your own file manager
     MOD+E                             hotkey-overlay-title="File Manager: Loaf" { spawn-sh "loaf"; }
 
     // ─── Noctalia Shell ───
-    MOD+A                               hotkey-overlay-title="Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
+    MOD+SHIFT+A                         hotkey-overlay-title="Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
     MOD+V                               hotkey-overlay-title="Clipboard History" { spawn-sh "noctalia msg panel-toggle clipboard"; }
     MOD+X                               hotkey-overlay-title="Session Menu" { spawn-sh "noctalia msg panel-toggle session"; }
     MOD+Comma                           hotkey-overlay-title="Noctalia Settings" { spawn-sh "noctalia msg settings-toggle"; }
