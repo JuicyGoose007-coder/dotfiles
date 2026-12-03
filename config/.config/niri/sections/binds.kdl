@@ -181,6 +181,7 @@ binds {
 
     // ─── Exit / Power ───
     CTRL+ALT+DELETE                     { quit; } // Also quits Niri
-    MOD+SHIFT+P                         { power-off-monitors; } // Turn off screens (useful for OLED or privacy)
+    MOD+CTRL+P                         { power-off-monitors; } // Turn off screens (useful for OLED or privacy)
+    MOD+SHIFT+P                          repeat=false hotkey-overlay-title="Toggle DP-1" { spawn-sh "niri msg --json outputs | jq -e '.[\"DP-1\"].current_mode == null' >/dev/null && niri msg output DP-1 on || niri msg output DP-1 off"; }
     MOD+SPACE { spawn "niri" "msg" "action" "toggle-overview"; }
 }

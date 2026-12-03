@@ -13,8 +13,9 @@ skip_workspaces='["Gaming"]'
 declare -A last_layout
 
 relayout() {
-    local workspaces wid count ids width applied signature
+    local workspaces focused wid count ids width applied signature id
     workspaces=$(niri msg --json workspaces) || return 0
+    focused=$(niri msg --json focused-window | jq -r '.id // empty') || focused=""
 
     while read -r wid count ids; do
         signature="$count:$ids"
@@ -34,6 +35,16 @@ relayout() {
             niri msg action set-window-width --id "$id" "$width" || applied=0
         done
         ((applied)) || unset "last_layout[$wid]"
+
+        # Shrinking the columns keeps the focused one in place, which can leave
+        # the other off-screen. Focusing it and back scrolls both into view.
+        if [[ $count == 2 && " $ids " == *" $focused "* ]]; then
+            for id in $ids; do
+                [[ $id == "$focused" ]] && continue
+                niri msg action focus-window --id "$id" || true
+                niri msg action focus-window --id "$focused" || true
+            done
+        fi
     done < <(niri msg --json windows | jq -r --argjson ws "$workspaces" --argjson skip "$skip_workspaces" '
         [.[] | select((.is_floating | not) and .workspace_id != null and .layout.pos_in_scrolling_layout != null)] as $tiled
         | $ws[]
