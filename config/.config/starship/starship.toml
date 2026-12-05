@@ -1,197 +1,156 @@
-palette = "noctalia"
+palette = "rose_pine_moon"
 scan_timeout = 100
 add_newline = true
 
-# Two-line prompt, each module drawn as a rounded pill.
-# Colors use the manually maintained Catppuccin Mocha palette below.
-
-# Modules listed explicitly, so $line_break has to be placed by hand.
+# One line, laid out like lualine and the tmux bar:
+#   a: directory | b: git branch + status | c: languages ... x: duration | y: user@host | z: time
 format = """\
-[╭─](subtext0)\
-$username$hostname\
 $directory\
 $git_branch$git_status\
 $nodejs$python$rust$golang$lua$c$bun$ruby$conda$container$docker_context$terraform$helm\
-$custom\
-$line_break\
-[╰─](subtext0)$character"""
+$custom \
+$character"""
 
-# Right edge: command duration, then the clock.
-right_format = """$cmd_duration$time"""
+right_format = """$cmd_duration$username$hostname$time"""
 
-[character]
-success_symbol = "[❯](bold green)"
-error_symbol = "[❯](bold red)"
-vimcmd_symbol = "[❮](bold lavender)"
+# [character]
+# success_symbol = "[❯](bold rose)"
+# error_symbol = "[❯](bold love)"
+# vimcmd_symbol = "[❮](bold iris)"
 
-# user@host is one pill split across two modules: username opens it,
-# hostname closes it. Both always render.
-[username]
-show_always = true
-style_user = "bg:text fg:base bold"
-style_root = "bg:red fg:text bold"
-format = "[](fg:text)[  $user]($style)"
-
-[hostname]
-ssh_only = false
-format = "[@$hostname ](bg:text fg:base bold)[](fg:text) "
-
+# a. Outside a repo it closes onto the background; inside one, repo_root_format
+# is used instead and closes onto b, so b never leaves an empty stub.
 [directory]
-style = "bg:sapphire fg:base bold"
-read_only_style = "bg:sapphire fg:red bold"
+style = "bg:rose fg:base bold"
+before_repo_root_style = "bg:rose fg:base bold"
+repo_root_style = "bg:rose fg:base bold"
+read_only_style = "bg:rose fg:love bold"
 truncation_length = 3
 truncation_symbol = "…/"
-home_symbol = " ~"
 read_only = " "
-format = "[](fg:sapphire)[ $path]($style)[$read_only]($read_only_style)[ ]($style)[](fg:sapphire) "
+format = "[ $path]($style)[$read_only]($read_only_style)[ ]($style)[](fg:rose)"
+repo_root_format = "[ $before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style)[ ]($style)[](fg:rose bg:overlay)"
 
-# git_branch + git_status are one pill; git_status always renders, so
-# the closing cap is never lost.
+# b. git_status always renders inside a repo, so it carries the closing arrow.
 [git_branch]
 symbol = " "
-style = "bg:green fg:base bold"
-format = "[](fg:green)[ $symbol$branch]($style)"
+format = "[ $symbol$branch](bg:overlay fg:rose)"
 
 [git_status]
-style = "bg:green fg:base bold"
-format = "[( $all_status$ahead_behind)]($style)[](fg:green) "
+format = "[( $all_status$ahead_behind) ](bg:overlay fg:rose)[](fg:overlay)"
 conflicted = "🏳"
-up_to_date = " "
 untracked = " "
 ahead = "⇡${count} "
 diverged = "⇕⇡${ahead_count}⇣${behind_count} "
 behind = "⇣${count} "
 stashed = "󰄳 "
 modified = " "
-staged = "[++\\($count\\)](bg:green fg:base bold)"
+staged = "++${count} "
 renamed = "󰑓 "
 deleted = " "
 
+# x
 [cmd_duration]
 min_time = 500
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ 󰒾 $duration ]($style)[](fg:yellow) "
+format = "[󰔟 $duration ](fg:gold)"
 
-# Off by default in starship — it does nothing at all unless enabled.
+# y
+[username]
+show_always = true
+style_user = "bg:overlay fg:rose"
+style_root = "bg:overlay fg:love bold"
+format = "[](fg:overlay)[ $user]($style)"
+
+[hostname]
+ssh_only = false
+format = "[@$hostname ](bg:overlay fg:rose)"
+
+# z
 [time]
 disabled = false
 time_format = "%H:%M"
-style = "bg:overlay1 fg:base bold"
-format = "[](fg:overlay1)[  $time ]($style)[](fg:overlay1)"
+format = "[](fg:rose bg:overlay)[ $time ](bg:rose fg:base bold)"
 
+# c: plain text on the terminal background, like lualine's filename.
 [custom.nix]
 detect_extensions = ["nix"]
 detect_files = ["flake.nix", "shell.nix", "default.nix"]
 symbol = ""
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ $symbol ]($style)[](fg:yellow) "
+format = "[ $symbol](fg:subtle)"
 
 [custom.shell]
 detect_extensions = ["sh", "bash", "zsh"]
 symbol = ""
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ $symbol ]($style)[](fg:yellow) "
+format = "[ $symbol](fg:subtle)"
 
 [aws]
 disabled = true
 
+[container]
+symbol = ""
+format = '[ $symbol \[$name\]](fg:subtle)'
+
 [nodejs]
 symbol = ""
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ $symbol $version ]($style)[](fg:yellow) "
+format = "[ $symbol $version](fg:subtle)"
 
 [python]
 symbol = ""
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ $symbol $version ]($style)[](fg:yellow) "
+format = "[ $symbol $version](fg:subtle)"
 
 [rust]
 symbol = ""
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ $symbol $version ]($style)[](fg:yellow) "
+format = "[ $symbol $version](fg:subtle)"
 
 [golang]
 symbol = ""
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ $symbol $version ]($style)[](fg:yellow) "
+format = "[ $symbol $version](fg:subtle)"
 
 [lua]
 symbol = ""
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ $symbol $version ]($style)[](fg:yellow) "
+format = "[ $symbol $version](fg:subtle)"
 
 [c]
 symbol = ""
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ $symbol $version(-$name) ]($style)[](fg:yellow) "
+format = "[ $symbol $version(-$name)](fg:subtle)"
 
 [bun]
 symbol = "󰳮"
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ $symbol $version ]($style)[](fg:yellow) "
+format = "[ $symbol $version](fg:subtle)"
 
 [ruby]
 symbol = ""
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ $symbol $version ]($style)[](fg:yellow) "
+format = "[ $symbol $version](fg:subtle)"
 
 [conda]
 symbol = ""
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ $symbol $environment ]($style)[](fg:yellow) "
-
-[container]
-symbol = ""
-style = "bg:yellow fg:base bold"
-format = '[](fg:yellow)[ $symbol \[$name\] ]($style)[](fg:yellow) '
+format = "[ $symbol $environment](fg:subtle)"
 
 [docker_context]
 symbol = ""
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ $symbol $context ]($style)[](fg:yellow) "
+format = "[ $symbol $context](fg:subtle)"
 
 [terraform]
 symbol = "󱁢"
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ $symbol $version $workspace ]($style)[](fg:yellow) "
+format = "[ $symbol $version $workspace](fg:subtle)"
 
 [helm]
 symbol = "󰠳"
-style = "bg:yellow fg:base bold"
-format = "[](fg:yellow)[ $symbol $version ]($style)[](fg:yellow) "
+format = "[ $symbol $version](fg:subtle)"
 
-
-[palettes.catppuccin_mocha]
-rosewater = "#f5e0dc"
-flamingo = "#f2cdcd"
-pink = "#f5c2e7"
-mauve = "#cba6f7"
-red = "#f38ba8"
-maroon = "#eba0ac"
-peach = "#fab387"
-yellow = "#f9e2af"
-green = "#a6e3a1"
-teal = "#94e2d5"
-sky = "#89dceb"
-sapphire = "#74c7ec"
-blue = "#89b4fa"
-lavender = "#b4befe"
-text = "#cdd6f4"
-subtext1 = "#bac2de"
-subtext0 = "#a6adc8"
-overlay2 = "#9399b2"
-overlay1 = "#7f849c"
-overlay0 = "#6c7086"
-surface2 = "#585b70"
-surface1 = "#45475a"
-surface0 = "#313244"
-base = "#1e1e2e"
-mantle = "#181825"
-crust = "#11111b"
-cyan = "#94e2d5"
-magenta = "#f5c2e7"
-white = "#bac2de"
-black = "#45475a"
+[palettes.rose_pine_moon]
+base = "#232136"
+surface = "#2a273f"
+overlay = "#393552"
+muted = "#6e6a86"
+subtle = "#908caa"
+text = "#e0def4"
+love = "#eb6f92"
+gold = "#f6c177"
+rose = "#ea9a97"
+pine = "#3e8fb0"
+foam = "#9ccfd8"
+iris = "#c4a7e7"
 
 # >>> NOCTALIA STARSHIP PALETTE >>>
 # Noctalia Starship Palette
@@ -199,40 +158,40 @@ black = "#45475a"
 
 [palettes.noctalia]
 # Standard colors
-blue      = "#89b4fa"
-red       = "#f38ba8"
-green     = "#a6e3a1"
-yellow    = "#f9e2af"
-cyan      = "#94e2d5"
-magenta   = "#f5c2e7"
-white     = "#bac2de"
-black     = "#45475a"
+blue = "#9ccfd8"
+red = "#eb6f92"
+green = "#3e8fb0"
+yellow = "#f6c177"
+cyan = "#ea9a97"
+magenta = "#c4a7e7"
+white = "#e0def4"
+black = "#393552"
 
 # Extended palette (Catppuccin-compatible names)
-rosewater = "#f9e2af"
-flamingo  = "#f38ba8"
-pink      = "#f5c2e7"
-mauve     = "#f5c2e7"
-maroon    = "#f38ba8"
-peach     = "#f9e2af"
-teal      = "#94e2d5"
-sky       = "#94e2d5"
-sapphire  = "#89b4fa"
-lavender  = "#f5c2e7"
+rosewater = "#f6c177"
+flamingo = "#eb6f92"
+pink = "#c4a7e7"
+mauve = "#c4a7e7"
+maroon = "#eb6f92"
+peach = "#f6c177"
+teal = "#ea9a97"
+sky = "#ea9a97"
+sapphire = "#9ccfd8"
+lavender = "#c4a7e7"
 
 # Text shades
-text      = "#cdd6f4"
-subtext1  = "#bac2de"
-subtext0  = "#585b70"
+text = "#e0def4"
+subtext1 = "#e0def4"
+subtext0 = "#6e6a86"
 
 # Surface shades
-overlay2  = "#585b70"
-overlay1  = "#585b70"
-overlay0  = "#45475a"
-surface2  = "#45475a"
-surface1  = "#45475a"
-surface0  = "#1e1e2e"
-base      = "#1e1e2e"
-mantle    = "#1e1e2e"
-crust     = "#1e1e2e"
+overlay2 = "#6e6a86"
+overlay1 = "#6e6a86"
+overlay0 = "#393552"
+surface2 = "#393552"
+surface1 = "#393552"
+surface0 = "#232136"
+base = "#232136"
+mantle = "#232136"
+crust = "#232136"
 # <<< NOCTALIA STARSHIP PALETTE <<<
