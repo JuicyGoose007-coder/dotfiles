@@ -44,12 +44,14 @@
       open-floating true
       default-column-width { proportion 0.6; }
       default-window-height { proportion 0.6; }
+      opacity 0.9
     }
 
     window-rule {
         match app-id=r#"^(loaf|app\.loaf|io\.github\.m_uvex\.Loaf)$"#
         open-floating true
         default-window-height { proportion 0.6; }
+        opacity 0.9
     }
 
     window-rule {
