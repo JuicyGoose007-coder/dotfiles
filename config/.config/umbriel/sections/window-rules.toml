@@ -92,12 +92,22 @@ default_output = "BNQ ZOWIE XL LCD HAJ02245SL0"
 # ─── Dialogs and small tools: float ───
 
 [[window_rule]]
-match.app_id = ["^gnome-calculator$", "^galculator$", "^blueman-manager$", "^xdg-desktop-portal$", "^zoom$"]
+match.app_id = [
+  "^gnome-calculator$",
+  "^galculator$",
+  "^blueman-manager$",
+  "^xdg-desktop-portal$",
+  "^zoom$",
+]
 default_floating = true
 
 # Settings-style apps: tile at half width.
 [[window_rule]]
-match.app_id = ["^gnome-control-center$", "^pavucontrol$", "^nm-connection-editor$"]
+match.app_id = [
+  "^gnome-control-center$",
+  "^pavucontrol$",
+  "^nm-connection-editor$",
+]
 default_floating = false
 default_scrolling_extent = 0.5
 
@@ -116,7 +126,7 @@ opacity = 0.9
 [[window_rule]]
 match.app_id = "^dev[.]noctalia[.]Noctalia$"
 default_floating = true
-default_floating_size_px = { width = 1080, height = 920 }   # niri size
+default_floating_size_px = { width = 1080, height = 920 }
 
 # The next three come from Umbriel's sample config; niri has no equivalent.
 [[window_rule]]
@@ -134,6 +144,11 @@ match.title = "^notificationtoasts_.+_desktop"
 default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
+
+[[window_rule]]
+match.app_id = "dev.noctalia.luciole"
+default_floating = true
+default_floating_size = { width = 0.4, height = 0.5 }
 
 # ==============================================================================
 # Layer rules (Noctalia's bar, panels, popups), from the sample config.
