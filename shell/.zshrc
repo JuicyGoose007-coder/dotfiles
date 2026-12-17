@@ -313,3 +313,11 @@ eval "$(starship init zsh)"
 
 eval "$(zoxide init zsh)"
 
+# OpenLens
+export OPENLENS_MODEL="opencode/deepseek-v4.1-flash-free"
+olr() {
+          XDG_DATA_HOME="$HOME/.local/share/openlens" \
+          XDG_STATE_HOME="$HOME/.local/state/openlens" \
+          XDG_CACHE_HOME="$HOME/.cache/openlens" \
+                  openlens run -m "$OPENLENS_MODEL" "$@"
+  }

@@ -32,6 +32,7 @@ application/x-extension-html=firefox.desktop
 application/x-extension-shtml=firefox.desktop
 application/x-extension-xhtml=firefox.desktop
 application/x-extension-xht=firefox.desktop
+application/json=nvim.desktop
 
 [Added Associations]
 application/x-shellscript=nvim-kitty.desktop;

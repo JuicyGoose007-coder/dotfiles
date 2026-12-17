@@ -13,8 +13,8 @@
 "Mod+B" = { action = "spawn firefox", repeat = false }
 "Mod+Z" = { action = "spawn zen-browser", repeat = false }
 "Mod+A" = { action = "scratchpad-toggle term", repeat = false } # drop-down terminal (scratchpads.toml)
-"Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+Y" = { action = "spawn ghostty -e yazi", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
 # "Mod+E" = { action = "spawn loaf", repeat = false }
 # "Mod+S" = { action = "spawn ghostty -e zsh -ic rovefm", repeat = false }
 
