@@ -292,7 +292,6 @@ function zvm_after_select_vi_mode {
 }
 
 export STARSHIP_CONFIG=~/.config/starship/starship.toml
-# export STARSHIP_CONFIG=~/.config/starship/lualine.toml
 eval "$(starship init zsh)"
 
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

@@ -12,10 +12,11 @@
 "Mod+D" = { action = "spawn fuzzel", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
 "Mod+Z" = { action = "spawn zen-browser", repeat = false }
-"Mod+S" = { action = "spawn ghostty -e zsh -ic rovefm", repeat = false }
+"Mod+A" = { action = "scratchpad-toggle term", repeat = false } # drop-down terminal (scratchpads.toml)
+"Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+Y" = { action = "spawn ghostty -e yazi", repeat = false }
-"Mod+A" = { action = "scratchpad-toggle term", repeat = false }   # drop-down terminal (scratchpads.toml)
-"Mod+E" = { action = "spawn loaf", repeat = false }
+# "Mod+E" = { action = "spawn loaf", repeat = false }
+# "Mod+S" = { action = "spawn ghostty -e zsh -ic rovefm", repeat = false }
 
 # ─── Noctalia shell ───
 "Mod+Shift+A" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
@@ -140,8 +141,8 @@
 "Mod+BracketRight" = "window-consume-or-expel-right"
 
 # ─── Sizing ───
-"Mod+R" = "window-cycle-primary-extent"            # preset column widths
-"Mod+Shift+R" = "window-cycle-secondary-extent"    # preset window heights
+"Mod+R" = "window-cycle-primary-extent"                   # preset column widths
+"Mod+Shift+R" = "window-cycle-secondary-extent"           # preset window heights
 "Mod+C" = "column-center"
 "Mod+Minus" = "window-modify-primary-extent -0.1"
 "Mod+Equal" = "window-modify-primary-extent +0.1"
@@ -159,7 +160,6 @@
 
 # ─── Session and power ───
 "Ctrl+Alt+Delete" = { action = "session-quit", repeat = false }
-"Mod+Ctrl+P" = { action = "dpms-off", repeat = false }               # screens off
-"Mod+Shift+P" = { action = "output-toggle DP-1", repeat = false }    # side monitor on/off
+"Mod+Ctrl+P" = { action = "dpms-off", repeat = false }            # screens off
+"Mod+Shift+P" = { action = "output-toggle DP-1", repeat = false } # side monitor on/off
 "Mod+Space" = { action = "overview-toggle", repeat = false }
-

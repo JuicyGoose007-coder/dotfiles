@@ -4,9 +4,8 @@ Arch Linux with two Wayland compositors, [niri](https://github.com/YaLTeR/niri)
 and [umbriel](https://github.com/noctalia-dev/umbriel), themed Rosé Pine. Most
 apps get their colors from Noctalia's templates; those generated files are not
 tracked and appear once Noctalia runs. A few are set by hand: tmux, fastfetch,
-fzf (in `.zshrc`), Vesktop and limine. The starship prompt uses the terminal's
-colors; `starship/lualine.toml` is a Rosé Pine alternative, picked by
-`STARSHIP_CONFIG` in `.zshrc`. Managed with
+fzf (in `.zshrc`), Vesktop and limine. Starship uses the Rosé Pine prompt in
+`starship/starship.toml`, selected by `STARSHIP_CONFIG` in `.zshrc`. Managed with
 [GNU Stow](https://www.gnu.org/software/stow/).
 
 ![Neovim dashboard in kitty, muted-blue](screenshots/muted-blue-desktop.png)
