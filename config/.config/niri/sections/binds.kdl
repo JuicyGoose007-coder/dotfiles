@@ -9,13 +9,14 @@ binds {
     MOD+B                               hotkey-overlay-title="Open Browser: firefox" { spawn-sh "firefox"; }
     MOD+Z                               hotkey-overlay-title="Open Browser: zen-browser" { spawn-sh "zen-browser"; }
     MOD+T                               hotkey-overlay-title="Toggle Opacity" { toggle-window-rule-opacity; }
-    MOD+S                               hotkey-overlay-title="Open rovefm" { spawn "ghostty" "-e" "zsh" "-ic" "rovefm"; }
-    MOD+Y                               hotkey-overlay-title="Open yazi" { spawn "ghostty" "-e" "yazi"; }
+    // MOD+S                               hotkey-overlay-title="Open rovefm" { spawn "ghostty" "-e" "zsh" "-ic" "rovefm"; }
     MOD+A                               hotkey-overlay-title="Scratchpad Terminal" { spawn "ghostty" "--class=com.scratchpad"; }
 
     
     // Please choose your own file manager
-    MOD+E                             hotkey-overlay-title="File Manager: Loaf" { spawn-sh "loaf"; }
+    MOD+Y                               hotkey-overlay-title="Open yazi" { spawn "ghostty" "-e" "yazi"; }
+    MOD+E                             hotkey-overlay-title="File Manager: Luciole" { spawn-sh "luciole"; }
+    // MOD+E                             hotkey-overlay-title="File Manager: Loaf" { spawn-sh "loaf"; }
 
     // ─── Noctalia Shell ───
     MOD+SHIFT+A                         hotkey-overlay-title="Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
