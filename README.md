@@ -1,11 +1,12 @@
 # dotfiles
 
-Arch Linux + [niri](https://github.com/YaLTeR/niri) (Wayland), themed Rosé Pine.
-Most apps get their colors from Noctalia's templates; those generated files are
-not tracked and appear once Noctalia runs. A few are set by hand: tmux,
-fastfetch, fzf (in `.zshrc`), Vesktop and limine. The starship
-prompt uses the terminal's colors; `starship/lualine.toml` is a Rosé Pine
-alternative, picked by `STARSHIP_CONFIG` in `.zshrc`. Managed with
+Arch Linux with two Wayland compositors, [niri](https://github.com/YaLTeR/niri)
+and [umbriel](https://github.com/noctalia-dev/umbriel), themed Rosé Pine. Most
+apps get their colors from Noctalia's templates; those generated files are not
+tracked and appear once Noctalia runs. A few are set by hand: tmux, fastfetch,
+fzf (in `.zshrc`), Vesktop and limine. The starship prompt uses the terminal's
+colors; `starship/lualine.toml` is a Rosé Pine alternative, picked by
+`STARSHIP_CONFIG` in `.zshrc`. Managed with
 [GNU Stow](https://www.gnu.org/software/stow/).
 
 ![Neovim dashboard in kitty, muted-blue](screenshots/muted-blue-desktop.png)
@@ -110,15 +111,18 @@ Add `--simulate --verbose=2` to preview without touching anything. Add
 ## What's in here
 
 - **niri** — Wayland compositor config, split into `sections/`
+- **umbriel** — Noctalia's Wayland compositor, the second session. Config split
+  into `sections/`; it loads Noctalia's generated `noctalia.toml` as an optional
+  file. Check edits with `umbriel config validate`.
 - **noctalia** — shell/greeter theming. `noctalia.toml` is hand-written and
   stowed. Settings changed in Noctalia's GUI live in
   `~/.local/state/noctalia/settings.toml` instead; `noctalia/noctalia.sh`
   copies that in or out (Noctalia's saves would replace a symlink). Run
   `noctalia/noctalia.sh save` after changing settings. `bootstrap.sh` restores it.
-  `[theme.templates]` lists the apps Noctalia themes; their generated
-  files (the `noctalia*` ones, plus `lazygit/config.yml`) are in `.gitignore`. kitty, GTK and niri load a
-  `catppuccin-mocha` file first, so they still have colors before Noctalia has
-  written its own.
+  `[theme.templates]` lists the apps Noctalia themes; their generated files
+  (the `noctalia*` ones, plus `lazygit/config.yml`) are in `.gitignore`. kitty,
+  GTK and niri load a `catppuccin-mocha` file first, so they still have colors
+  before Noctalia has written its own.
 - **limine** — bootloader theme: layout in `theme.conf`, colors in a palette
   file (`rose-pine.conf`, `catppuccin-mocha.conf`, `gruvbox.conf` or `muted-blue.conf`). `install.sh [palette]` merges
   both into the live `limine.conf`; with no argument it uses `rose-pine`.
@@ -130,7 +134,7 @@ Add `--simulate --verbose=2` to preview without touching anything. Add
   ignores presets. `vmlinuz` and `initramfs` land in `/boot/<machine-id>/linux/`
   and `limine-entry-tool` registers them in `limine.conf`. To rebuild, use
   `sudo limine-mkinitcpio`, not `mkinitcpio -P`.
-- **scripts/packages** (repo tooling, not stowed) — `pkglist.txt` (97
+- **scripts/packages** (repo tooling, not stowed) — `pkglist.txt` (98
   packages, repo and AUR together), `hardware.txt` for the drivers and boot
   tooling that depend on the machine,
   with `install.sh` (bootstraps `paru` from source, installs the list in one
@@ -138,11 +142,13 @@ Add `--simulate --verbose=2` to preview without touching anything. Add
   packages held at a known-good version, and `update-lists.sh` to regenerate
   the list
 - **paru** — `paru.conf` for the AUR helper
-- **tmux** — `tmux.conf` loads `themes/rose-pine.conf` (`rose-pine-moon.conf` is the alternative), then the styles in `themes/custom.conf`. To swap,
-  change the palette's `source-file` line near the bottom of `tmux.conf`.
-  Noctalia's tmux template stays off, so these colors do not follow the wallpaper.
-- **starship, kitty, ghostty, tmux, superfile, lazygit, fastfetch, fuzzel** —
-  prompt, terminals, multiplexer, file manager, launcher
+- **tmux** — `tmux.conf` loads `themes/rose-pine.conf` (`rose-pine-moon.conf`
+  is the alternative), then the styles in `themes/custom.conf`. To swap, change
+  the palette's `source-file` line near the bottom of `tmux.conf`. Noctalia's
+  tmux template stays off, so these colors do not follow Noctalia's theme.
+- **starship, kitty, ghostty, tmux, superfile, yazi, lazygit, fastfetch,
+  fuzzel, vesktop** — prompt, terminals, multiplexer, file managers, git UI,
+  system info, launcher, Discord
 - **gtk-3.0 / gtk-4.0 / qt5ct / qt6ct** — toolkit theming
 - **mimeapps.list, user-dirs.dirs, xdg-terminals.list** — default apps and
   XDG paths. Firefox is the default browser.
