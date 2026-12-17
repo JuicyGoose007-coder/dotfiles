@@ -1,0 +1,64 @@
+/**
+ * @name Rosé Pine
+ * @description Standard Rosé Pine for Discord dark mode, matching Noctalia's built-in palette.
+ */
+
+.theme-dark,
+.visual-refresh.theme-dark {
+  --rose-pine-base: #191724;
+  --rose-pine-surface: #1f1d2e;
+  --rose-pine-overlay: #26233a;
+  --rose-pine-muted: #908caa;
+  --rose-pine-text: #e0def4;
+  --rose-pine-love: #eb6f92;
+  --rose-pine-rose: #ebbcba;
+  --rose-pine-foam: #9ccfd8;
+  --rose-pine-highlight-med: #403d52;
+  --rose-pine-highlight-high: #524f67;
+
+  /* Discord's original dark theme. */
+  --background-tertiary: var(--rose-pine-base);
+  --background-secondary-alt: var(--rose-pine-base);
+  --background-secondary: var(--rose-pine-surface);
+  --background-primary: var(--rose-pine-overlay);
+  --background-floating: var(--rose-pine-highlight-med);
+  --channeltextarea-background: var(--rose-pine-highlight-med);
+  --modal-background: var(--rose-pine-overlay);
+  --modal-footer-background: var(--rose-pine-surface);
+
+  /* Discord's visual refresh. */
+  --background-base-lowest: var(--rose-pine-base);
+  --background-base-lower: var(--rose-pine-surface);
+  --background-base-low: var(--rose-pine-surface);
+  --bg-base-tertiary: var(--rose-pine-base);
+  --bg-base-secondary: var(--rose-pine-surface);
+  --bg-base-primary: var(--rose-pine-overlay);
+  --chat-background-default: var(--rose-pine-overlay);
+  --background-surface-high: var(--rose-pine-highlight-med);
+  --background-surface-higher: var(--rose-pine-highlight-med);
+  --background-surface-highest: var(--rose-pine-highlight-med);
+  --bg-surface-raised: var(--rose-pine-highlight-med);
+  --bg-surface-overlay: var(--rose-pine-highlight-med);
+  --input-background: var(--rose-pine-highlight-med);
+
+  --text-normal: var(--rose-pine-text);
+  --text-default: var(--rose-pine-text);
+  --text-muted: var(--rose-pine-muted);
+  --text-subtle: var(--rose-pine-muted);
+  --header-primary: var(--rose-pine-text);
+  --header-secondary: var(--rose-pine-muted);
+  --interactive-normal: var(--rose-pine-muted);
+  --interactive-hover: var(--rose-pine-text);
+  --interactive-active: var(--rose-pine-text);
+  --text-link: var(--rose-pine-foam);
+  --text-danger: var(--rose-pine-love);
+  --text-brand: var(--rose-pine-rose);
+  --background-modifier-hover: var(--rose-pine-highlight-med);
+  --background-modifier-selected: var(--rose-pine-highlight-high);
+  --control-primary-background-default: var(--rose-pine-rose);
+  --control-primary-background-hover: color-mix(in srgb, var(--rose-pine-rose), var(--rose-pine-text) 20%);
+  --control-primary-background-active: color-mix(in srgb, var(--rose-pine-rose), var(--rose-pine-base) 12%);
+  --control-primary-text-default: var(--rose-pine-base);
+  --control-primary-text-hover: var(--rose-pine-base);
+  --control-primary-text-active: var(--rose-pine-base);
+}

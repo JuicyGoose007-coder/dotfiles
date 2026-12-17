@@ -36,3 +36,17 @@ config/.local/share/applications/mimeapps.list
 # ~/.config/tmux into the repo (fresh machine, directory did not exist yet).
 # Just this one file — themes/custom.conf next to it is hand-written and tracked.
 config/.config/tmux/themes/noctalia.conf
+
+# Written by Noctalia's templates from the current palette.
+config/.config/fastfetch/themes/noctalia.jsonc
+config/.config/fuzzel/themes/noctalia
+config/.config/ghostty/themes/noctalia
+config/.config/gtk-3.0/noctalia*.css
+config/.config/gtk-4.0/noctalia*.css
+config/.config/kitty/themes/noctalia.conf
+config/.config/lazygit/config.yml
+config/.config/lazygit/themes/noctalia.yml
+config/.config/superfile/theme/noctalia.toml
+config/.config/niri/noctalia.kdl
+config/.config/umbriel/noctalia.toml
+config/.config/yazi/flavors/noctalia.yazi/
