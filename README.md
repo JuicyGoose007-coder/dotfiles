@@ -8,21 +8,6 @@ fzf (in `.zshrc`), Vesktop and limine. Starship uses the Rosé Pine prompt in
 `starship/starship.toml`, selected by `STARSHIP_CONFIG` in `.zshrc`. Managed with
 [GNU Stow](https://www.gnu.org/software/stow/).
 
-![Neovim dashboard in kitty, muted-blue](screenshots/muted-blue-desktop.png)
-
-![Neovim and fastfetch, muted-blue](screenshots/muted-blue-nvim-fastfetch.png)
-
-<details>
-<summary>Gruvbox</summary>
-
-![Neovim dashboard in kitty](screenshots/desktop.png)
-
-| Neovim + fastfetch                                                   | Bare desktop                                    |
-| -------------------------------------------------------------------- | ----------------------------------------------- |
-| ![Neovim and fastfetch side by side](screenshots/nvim-fastfetch.png) | ![Wallpaper and bar](screenshots/wallpaper.png) |
-
-</details>
-
 ## Fresh install
 
 Start from a working base Arch install with a network connection and your user
@@ -90,8 +75,8 @@ homepictures/Pictures/wallpapers/   ->  ~/Pictures/wallpapers
 New scripts start from `homescripts/scripts/bash-template.sh`, so they share
 its `JuicyGoose007` header and `End of Script` closing.
 
-`scripts/`, `system/`, `zen/` and `screenshots/` are **not** stow packages — they are repo tooling, run
-from the repo and never symlinked. `system/` holds the parts that live outside
+`scripts/`, `system/`, `noctalia/` and `zen/` are **not** stow packages — they
+are repo tooling, run from the repo and never symlinked. `system/` holds the parts that live outside
 `$HOME` and need root. Apply it with `system/restore.sh`, which copies into
 `/etc`, enables the services in `services-enabled.txt`, applies the `IgnorePkg`
 pins, and rebuilds the boot image. It picks the right rebuild command for the
