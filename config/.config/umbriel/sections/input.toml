@@ -1,0 +1,27 @@
+# ==============================================================================
+# Input
+# https://docs.noctalia.dev/umbriel/input/
+# ==============================================================================
+
+[input.keyboard]
+layout = "us"
+options = "caps:super"        # Caps Lock is an extra Super: hold it for every Mod+ bind
+numlock_toggle = true         # niri: numlock
+
+# No touchpad on this desktop; kept to match niri in case one is plugged in.
+[input.touchpad]
+tap = true                    # tap to click
+natural_scroll = true
+
+[input.focus]
+follows_mouse = "sloppy"      # niri: focus-follows-mouse
+
+[input.cursor]
+follows_focus = true          # niri: warp-mouse-to-focus
+theme = "Adwaita"             # niri: xcursor-theme
+size = 24
+hardware_cursor = true        # default; the GPU draws the cursor, cheapest path
+
+# niri: hot-corners off. The sample config had the top-left corner on.
+[hot_corners.top_left]
+enabled = false

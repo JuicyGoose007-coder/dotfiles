@@ -1,0 +1,165 @@
+# ==============================================================================
+# Keybinds
+# Defining [keybinds] replaces Umbriel's built-in binds, so this is the full set.
+# Syntax:  https://docs.noctalia.dev/umbriel/keybinds/
+# Actions: https://docs.noctalia.dev/umbriel/actions/
+# ==============================================================================
+
+[keybinds]
+
+# ─── Applications ───
+"Mod+Return" = { action = "spawn ghostty", repeat = false }
+"Mod+D" = { action = "spawn fuzzel", repeat = false }
+"Mod+B" = { action = "spawn firefox", repeat = false }
+"Mod+Z" = { action = "spawn zen-browser", repeat = false }
+"Mod+S" = { action = "spawn ghostty -e zsh -ic rovefm", repeat = false }
+"Mod+Y" = { action = "spawn ghostty -e yazi", repeat = false }
+"Mod+A" = { action = "scratchpad-toggle term", repeat = false }   # drop-down terminal (scratchpads.toml)
+"Mod+E" = { action = "spawn loaf", repeat = false }
+
+# ─── Noctalia shell ───
+"Mod+Shift+A" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+X" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Shift+W" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+Shift+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+
+# ─── Audio (work on the lock screen too) ───
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPause" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+
+# ─── Window management ───
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+
+# ─── Focus ───
+# Up/down move focus between windows, then change workspace at the edge.
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-or-workspace-down"
+"Mod+Up" = "window-focus-or-workspace-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-or-workspace-down"
+"Mod+K" = "window-focus-or-workspace-up"
+"Mod+L" = "window-focus-right"
+
+# ─── Move windows ───
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-or-workspace-down"
+"Mod+Shift+Up" = "window-move-or-workspace-up"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-or-workspace-down"
+"Mod+Shift+K" = "window-move-or-workspace-up"
+"Mod+Shift+L" = "column-move-right"
+
+# ─── First / last column ───
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+
+# ─── Monitors: focus ───
+"Mod+Ctrl+Left" = "output-focus-left"
+"Mod+Ctrl+Right" = "output-focus-right"
+"Mod+Ctrl+H" = "output-focus-left"
+"Mod+Ctrl+J" = "output-focus-down"
+"Mod+Ctrl+K" = "output-focus-up"
+"Mod+Ctrl+L" = "output-focus-right"
+
+# ─── Monitors: move column ───
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+H" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+J" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+K" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+L" = "column-move-to-output-right"
+
+# ─── Workspaces: step up / down ───
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+Ctrl+Down" = "column-move-to-workspace-next"
+"Mod+Ctrl+Up" = "column-move-to-workspace-previous"
+"Mod+Ctrl+U" = "column-move-to-workspace-next"
+"Mod+Ctrl+I" = "column-move-to-workspace-previous"
+
+# ─── Mouse wheel ───
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+Ctrl+WheelRight" = "column-move-right"
+"Mod+Ctrl+WheelLeft" = "column-move-left"
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+
+# ─── Named and numbered workspaces ───
+"Mod+M" = "workspace-switch Main"
+"Mod+G" = "workspace-switch Gaming"
+"Mod+I" = "workspace-switch Discord"
+"Mod+O" = "workspace-switch Side"
+"Mod+N" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+M" = "column-move-to-workspace Main"
+"Mod+Shift+G" = "column-move-to-workspace Gaming"
+"Mod+Shift+I" = "column-move-to-workspace Discord"
+"Mod+Shift+O" = "column-move-to-workspace Side"
+"Mod+Shift+N" = "column-move-to-workspace --index 3"
+"Mod+Shift+4" = "column-move-to-workspace --index 4"
+"Mod+Shift+5" = "column-move-to-workspace --index 5"
+"Mod+Shift+6" = "column-move-to-workspace --index 6"
+"Mod+Shift+7" = "column-move-to-workspace --index 7"
+"Mod+Shift+8" = "column-move-to-workspace --index 8"
+"Mod+Shift+9" = "column-move-to-workspace --index 9"
+
+# ─── Columns ───
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+
+# ─── Sizing ───
+"Mod+R" = "window-cycle-primary-extent"            # preset column widths
+"Mod+Shift+R" = "window-cycle-secondary-extent"    # preset window heights
+"Mod+C" = "column-center"
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+
+# ─── Screenshots (Noctalia) ───
+"Alt+P" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Ctrl+Shift+P" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Ctrl+Shift+W" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+# ─── Escape hatches (work even when a game grabs the keyboard) ───
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Ctrl+Shift+Q" = { action = "spawn pkill -KILL -x gamescope", allow_when_inhibited = true, repeat = false }
+
+# ─── Session and power ───
+"Ctrl+Alt+Delete" = { action = "session-quit", repeat = false }
+"Mod+Ctrl+P" = { action = "dpms-off", repeat = false }               # screens off
+"Mod+Shift+P" = { action = "output-toggle DP-1", repeat = false }    # side monitor on/off
+"Mod+Space" = { action = "overview-toggle", repeat = false }
+

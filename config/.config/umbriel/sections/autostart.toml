@@ -1,0 +1,19 @@
+# ==============================================================================
+# Autostart
+# https://docs.noctalia.dev/umbriel/configuration/#general
+# ==============================================================================
+
+[general]
+autostart = [
+  "noctalia",                       # bar, notifications, wallpaper, polkit, lock, screenshots
+  "vesktop",                        # lands on Discord (workspaces.toml)
+  "sh -c 'sleep 5 && steam'",       # delay stops Steam's updater racing its relaunch
+  "ghostty",                        # lands on Main (rule below)
+]
+
+# Ghostty windows opened in the first 60 seconds of the session go to Main.
+[[window_rule]]
+match.app_id = "^com[.]mitchellh[.]ghostty$"
+match.at_startup = true
+default_workspace = "Main"
+

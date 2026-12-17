@@ -1,0 +1,26 @@
+# ==============================================================================
+# Scratchpads
+# https://docs.noctalia.dev/umbriel/scratchpad/
+# ==============================================================================
+
+# Drop-down terminal on Mod+A (niri opened a new floating ghostty instead).
+[[scratchpad]]
+name = "term"
+spawn_when_empty = "ghostty --class=com.scratchpad"  # first press launches it
+hide_when_empty = true                                # closing it resets the toggle
+
+# Floating, 60% of the screen, 90% Opacity.
+[[window_rule]]
+match.app_id = "^com[.]scratchpad$"
+default_scratchpad = "term"
+default_floating = true
+default_floating_size = { width = 0.6, height = 0.6 }
+opacity = 0.9
+# Frosted glass: blur the live windows behind it, not just the wallpaper.
+# Only costs GPU time while the scratchpad is on screen.
+blur = true
+blur_optimized = true
+
+# Darken the background behind a shown scratchpad (built-in default is 0.8).
+[animation.scratchpad]
+dim = 0.2

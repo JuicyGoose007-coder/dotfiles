@@ -1,0 +1,30 @@
+# ==============================================================================
+# Workspaces
+# https://docs.noctalia.dev/umbriel/workspaces-configuration/
+# ==============================================================================
+
+# ASUS VG27A (main, right)
+[[workspace]]
+name = "Main"
+home_output = "DP-2"
+# home_output = "ASUSTek COMPUTER INC VG27A S5LMQS006449"
+order = 1
+
+[[workspace]]
+name = "Gaming"
+home_output = "DP-2"
+# home_output = "ASUSTek COMPUTER INC VG27A S5LMQS006449"
+order = 2
+
+# BenQ ZOWIE (side, left)
+[[workspace]]
+name = "Discord"
+home_output = "DP-1"
+# home_output = "BNQ ZOWIE XL LCD HAJ02245SL0"
+order = 1
+
+[[workspace]]
+name = "Side"
+home_output = "DP-1"
+# home_output = "BNQ ZOWIE XL LCD HAJ02245SL0"
+order = 2

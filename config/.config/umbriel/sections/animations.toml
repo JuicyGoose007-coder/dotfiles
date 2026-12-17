@@ -1,0 +1,53 @@
+# ==============================================================================
+# Animations
+# https://docs.noctalia.dev/umbriel/animation/
+# ==============================================================================
+
+[animation]
+enabled = true
+curve = "snappy"     # fallback for anything without its own curve
+duration_ms = 130
+
+# Open: small pop-in from 90% size. Close: quick shrink-fade.
+[animation.windows_in]
+curve = "spring:1,2000"
+style = "popin"
+scale = 0.9
+
+[animation.windows_out]
+curve = "spring:1,2700"
+style = "popin"
+scale = 0.95
+
+# Tiling reflow, moves, resizes.
+[animation.windows_move]
+curve = "spring:1,1850"
+
+[animation.windows_resize]
+curve = "spring:1,2000"
+
+[animation.windows_minimize]
+curve = "spring:1,2200"
+scale = 0.8
+
+# Focus-change opacity/blur fade and border color.
+[animation.windows_opacity]
+curve = "spring:1,1750"
+
+[animation.border]
+curve = "spring:1,1750"
+
+[animation.workspaces]
+style = "slide"
+curve = "spring:1,1750"
+
+[animation.overview]
+curve = "spring:1,1750"
+workspace_curve = "spring:1,2000"
+
+# Noctalia animates its own panels; keep layer animations off so they don't stack.
+[animation.layers]
+enabled = false
+
+[animation.windows_drag]
+physics = false

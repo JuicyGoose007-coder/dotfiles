@@ -1,0 +1,11 @@
+# ==============================================================================
+# Environment 
+# ==============================================================================
+
+[environment]
+ELECTRON_OZONE_PLATFORM_HINT = "auto"        # Electron apps (Vesktop) run natively on Wayland
+QT_QPA_PLATFORM = "wayland"                  # Qt apps on Wayland
+QT_QPA_PLATFORMTHEME = "gtk3"                # Qt apps follow the GTK theme
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"    # no Qt title bars
+COLORTERM = "truecolor"
+TERM = "xterm-256color"                      

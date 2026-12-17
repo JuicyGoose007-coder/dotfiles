@@ -1,0 +1,22 @@
+# ==============================================================================
+# Outputs (monitors)
+# Matched by monitor identity ("Config name" in `umbriel outputs`), so the
+# settings follow each monitor even if the cables swap ports.
+# https://docs.noctalia.dev/umbriel/outputs/
+# ==============================================================================
+
+# Main monitor: ASUS VG27A, 1440p 165 Hz, normally on DP-2, right side.
+[output.DP-2]
+mode = "highest_refresh"   # 2560x1440 @ 165 Hz
+position = [1920, 0]
+scale = 1.0
+focus_at_startup = true    # cursor starts here
+vrr = "disabled"             # disable VRR if not needed 
+direct_scanout = true      # default; fullscreen games skip compositing
+
+# Side monitor: BenQ ZOWIE XL, 1080p, normally on DP-1, left side.
+[output.DP-1]
+mode = "1920x1080@60"
+position = [0, 0]
+scale = 1.0
+workspaces = ["Discord", "Side"]    # fixed list: Discord is active at startup (no empty "2")

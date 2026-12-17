@@ -1,0 +1,23 @@
+# ==============================================================================
+# Umbriel configuration
+# Reference: https://docs.noctalia.dev/umbriel/
+# Check edits with `umbriel config validate`.
+# ==============================================================================
+
+[include]
+files = [
+  "sections/outputs.toml",
+  "sections/workspaces.toml",
+  "sections/keybinds.toml",
+  "sections/scratchpads.toml",
+  "sections/autostart.toml",
+  "sections/layout.toml",
+  "sections/input.toml",
+  "sections/animations.toml",
+  "sections/window-rules.toml",
+  "sections/misc.toml",
+  "sections/environment.toml",
+]
+
+[include.optional]
+files = ["noctalia.toml"]

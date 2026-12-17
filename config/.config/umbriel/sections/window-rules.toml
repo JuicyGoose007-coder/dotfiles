@@ -1,0 +1,153 @@
+# ==============================================================================
+# Window and layer rules
+# Rules combine in order; a later rule's value beats an earlier one.
+# https://docs.noctalia.dev/umbriel/window-rules/
+# ==============================================================================
+
+# ─── Everyone ───
+
+# niri: background-effect blur. Blurs the cached wallpaper behind
+# see-through windows, which is cheap.
+[[window_rule]]
+blur = true
+
+# Open maximized for single applications.
+[[window_rule]]
+match.is_alone = true
+default_maximize = true
+
+# niri: unfocused windows are 90% opaque.
+[[window_rule]]
+match.is_focused = false
+opacity = 0.9
+
+# ─── Terminals ───
+
+[[window_rule]]
+match.app_id = ["^com[.]mitchellh[.]ghostty$", "^kitty$"]
+default_focused = true
+default_fullscreen = false
+default_scrolling_extent = 0.5
+opacity = 0.9
+
+# ─── File managers ───
+
+[[window_rule]]
+match.app_id = "^(loaf|app[.]loaf|io[.]github[.]m_uvex[.]Loaf)$"
+default_floating = true
+default_floating_size = { width = 0.6, height = 0.6 }
+opacity = 0.9
+
+# Grab a file and close it, without reshuffling the workspace.
+[[window_rule]]
+match.app_id = "^oil$"
+default_floating = true
+default_fullscreen = false
+default_focused = true
+default_floating_size = { width = 0.6, height = 0.7 }
+opacity = 0.9
+
+# ─── Browsers ───
+
+# YouTube in Zen stays fully opaque, even unfocused.
+[[window_rule]]
+match.app_id = "^zen$"
+match.title = " - YouTube — Zen Browser$"
+opacity = 1.0
+
+# Picture-in-Picture: small, floating, bottom-right (from the sample config).
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+# ─── Gaming (workspace "Gaming") ───
+
+[[window_rule]]
+match.app_id = ["^steam_app_", "^gamescope$"]
+default_workspace = "Gaming"
+default_fullscreen = true
+default_focused = true
+
+[[window_rule]]
+match.app_id = "^steam$"
+default_workspace = "Gaming"
+default_maximize = true
+default_fullscreen = false
+default_focused = false
+
+# ─── Side monitor ───
+
+[[window_rule]]
+match.app_id = "^vesktop$"
+default_workspace = "Discord"
+default_focused = false
+opacity = 0.9
+
+[[window_rule]]
+match.app_id = "^via-nativia$"
+default_output = "BNQ ZOWIE XL LCD HAJ02245SL0"
+
+# ─── Dialogs and small tools: float ───
+
+[[window_rule]]
+match.app_id = ["^gnome-calculator$", "^galculator$", "^blueman-manager$", "^xdg-desktop-portal$", "^zoom$"]
+default_floating = true
+
+# Settings-style apps: tile at half width.
+[[window_rule]]
+match.app_id = ["^gnome-control-center$", "^pavucontrol$", "^nm-connection-editor$"]
+default_floating = false
+default_scrolling_extent = 0.5
+
+# GNOME apps draw slightly rounder corners.
+[[window_rule]]
+match.app_id = "^org[.]gnome[.]"
+corner_radius = 12
+
+[[window_rule]]
+match.app_id = "^org[.]kde[.]kdevelop$"
+default_focused = true
+opacity = 0.9
+
+# ─── Noctalia and Umbriel tools ───
+
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1080, height = 920 }   # niri size
+
+# The next three come from Umbriel's sample config; niri has no equivalent.
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# ==============================================================================
+# Layer rules (Noctalia's bar, panels, popups), from the sample config.
+# https://docs.noctalia.dev/umbriel/layer-rules/
+
+# Blur behind Noctalia surfaces.
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+# Popups open over windows, so they blur live content (costs GPU only while open).
+# The bar sits on the wallpaper and keeps the cheap cached blur.
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false

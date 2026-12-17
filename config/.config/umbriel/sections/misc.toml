@@ -1,0 +1,15 @@
+# ==============================================================================
+# Misc
+# ==============================================================================
+
+[general]
+show_cheatsheet = false   
+
+# Blur
+[appearance.blur]
+enabled = true
+client_requests = false
+passes = 2
+radius = 4
+noise = 0.2
+
