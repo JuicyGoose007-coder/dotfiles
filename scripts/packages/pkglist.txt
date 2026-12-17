@@ -29,6 +29,7 @@ less
 linux
 linux-firmware
 lua-language-server
+luciole
 man-db
 man-pages
 mkinitcpio
@@ -43,6 +44,8 @@ nls
 noctalia
 noctalia-greeter-git
 obsidian
+openai-codex-bin
+opencode
 paru
 pipewire-alsa
 pipewire-pulse

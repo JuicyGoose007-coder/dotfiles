@@ -80,9 +80,6 @@ zinit light zsh-users/zsh-completions
 zinit ice wait lucid
 zinit light Aloxaf/fzf-tab
 
-zinit ice wait lucid atload'eval "$(zoxide init zsh)"; alias cd=z'
-zinit light ajeetdsouza/zoxide
-
 # ============================================================================
 # COMPLETION & AUTOCOMPLETE
 # ============================================================================
@@ -109,8 +106,11 @@ if command -v fzf >/dev/null 2>&1; then
     # export FZF_DEFAULT_OPTS="$FZF_THEME"
     # export FM_FZF_COLORS="$FZF_THEME"
 
-    # Catppuccin Mocha (manually maintained)
-    fzf_theme_opts="--color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8,fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc,marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8"
+    # Catppuccin Mocha
+    # fzf_theme_opts="--color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8,fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc,marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8"
+
+    # Rosé Pine (manually maintained)
+    fzf_theme_opts="--color=fg:#908caa,bg:#191724,hl:#ebbcba,fg+:#e0def4,bg+:#26233a,hl+:#ebbcba,border:#403d52,header:#31748f,gutter:#191724,spinner:#f6c177,info:#9ccfd8,pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa"
     export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS $fzf_theme_opts"
     export FM_FZF_COLORS="$fzf_theme_opts"
     zstyle ':fzf-tab:*' use-fzf-default-opts yes
@@ -182,6 +182,7 @@ alias ~='cd ~'
 alias h='history'
 alias j='jobs'
 alias c='clear'
+alias cd='z'
 alias bios='systemctl reboot --firmware-setup'
 alias fedora='read -q "?Reboot into Fedora? [y/N] " && echo && sudo efibootmgr --bootnext 0003 && systemctl reboot'
 alias pswd-reset='faillock --user $USER --reset'
@@ -194,6 +195,7 @@ alias nv='nvim'
 alias lv='NVIM_APPNAME=lazyvim nvim'
 alias rb='reboot'
 alias wm='wiremix'
+alias ff='fastfetch'
 
 # Orphan pkgs
 alias orphan-check='pacman -Qdtq'
@@ -218,11 +220,8 @@ alias ta='tmux attach-session -t'
 alias tk='tmux kill-session -t'
 alias td='tmux detach'
 
-# Herdr
-alias hn='herdr --session'
-alias hl='herdr session list'
-alias hk='herdr session stop'
-alias hdel='herdr session delete'
+# Zsh
+alias zshrc='nv ~/dotfiles/shell/.zshrc'
 
 # ============================================================================
 # FUNCTIONS
@@ -292,20 +291,8 @@ function zvm_after_select_vi_mode {
   esac
 }
 
-# if [[ -o interactive ]]; then
-#     if [[ -z "$TMUX" ]]; then
-#         fastfetch
-#     elif [[ "$(tmux display -p '#{pane_index}')" == "$(tmux show -gv pane-base-index)" ]]; then
-#         fastfetch
-#     fi
-# fi
-
-# if [[ ! -f /dev/shm/fastfetch_launched ]]; then
-#     fastfetch
-#     touch /dev/shm/fastfetch_launched
-# fi
-
 export STARSHIP_CONFIG=~/.config/starship/starship.toml
+# export STARSHIP_CONFIG=~/.config/starship/lualine.toml
 eval "$(starship init zsh)"
 
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
@@ -325,5 +312,5 @@ eval "$(starship init zsh)"
      fi
  fi
 
-export BAT_THEME="Catppuccin Mocha"
+eval "$(zoxide init zsh)"
 
