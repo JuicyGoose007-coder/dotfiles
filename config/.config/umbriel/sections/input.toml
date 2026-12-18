@@ -5,7 +5,6 @@
 
 [input.keyboard]
 layout = "us"
-options = "caps:super"        # Caps Lock is an extra Super: hold it for every Mod+ bind
 numlock_toggle = true         # niri: numlock
 
 # No touchpad on this desktop; kept to match niri in case one is plugged in.
