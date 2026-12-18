@@ -174,3 +174,10 @@ blur_popups = true
 [[layer_rule]]
 match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
 blur_optimized = false
+
+# Frosted Fuzzel launcher
+[[layer_rule]]
+match.namespace = "^launcher$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_optimized = false
