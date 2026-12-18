@@ -8,119 +8,123 @@ tint_intensity = 0.3
 [bar.default]
 background_opacity = 0.8499999810010195
 capsule = true
-end = [ "media", "volume", "session" ]
+end = ["media", "volume", "session"]
 font_family = "JetBrainsMono Nerd Font Propo"
 font_weight = 700
 radius = 10
-start = [ "wallpaper", "workspaces" ]
+start = ["wallpaper", "workspaces"]
 
 [control_center]
-hidden_tabs = [ "network", "bluetooth", "screen-time" ]
+hidden_tabs = ["network", "bluetooth", "screen-time"]
 
 [desktop_widgets]
 schema_version = 2
 widget_order = []
 
-    [desktop_widgets.grid]
-    cell_size = 16
-    major_interval = 4
-    visible = true
+[desktop_widgets.grid]
+cell_size = 16
+major_interval = 4
+visible = true
 
-    [desktop_widgets.widget]
+[desktop_widgets.widget]
 
 [location]
 address = "Honea Path, South Carolina"
 
 [lockscreen]
-monitors = [ "DP-2" ]
-transition = [ "disc", "fade", "honeycomb", "stripes", "wipe", "zoom" ]
+monitors = ["DP-2"]
+transition = ["disc", "fade", "honeycomb", "stripes", "wipe", "zoom"]
 transition_duration = 300
 wallpaper = "/home/juicygoose007/Pictures/wallpapers/sunset.png"
 
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
-widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@DP-2", "lockscreen-widget-0000000000000001" ]
+widget_order = [
+  "lockscreen-login-box@DP-1",
+  "lockscreen-login-box@DP-2",
+  "lockscreen-widget-0000000000000001",
+]
 
-    [lockscreen_widgets.grid]
-    cell_size = 16
-    major_interval = 4
-    visible = true
+[lockscreen_widgets.grid]
+cell_size = 16
+major_interval = 4
+visible = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
-    box_height = 196.0
-    box_width = 720.0
-    cx = 960.0
-    cy = 898.0
-    output = "DP-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "login_box"
+[lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+box_height = 196.0
+box_width = 720.0
+cx = 960.0
+cy = 898.0
+output = "DP-1"
+placement_height = 1080.0
+placement_width = 1920.0
+rotation = 0.0
+type = "login_box"
 
-        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
-        background_color = "surface_container"
-        background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
-        input_opacity = 1.0
-        input_radius = 6.0
-        layout = "regular"
-        show_caps_lock = true
-        show_keyboard_layout = true
-        show_login_button = true
-        show_media = true
-        show_media_controls = true
-        show_password_reveal = true
-        show_session_buttons = true
-        show_unlock_hint = true
-        show_weather = true
+[lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+background_color = "surface_container"
+background_opacity = 0.88
+background_radius = 12.0
+center_password_text = false
+input_opacity = 1.0
+input_radius = 6.0
+layout = "regular"
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = true
+show_media = true
+show_media_controls = true
+show_password_reveal = true
+show_session_buttons = true
+show_unlock_hint = true
+show_weather = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
-    box_height = 196.0
-    box_width = 832.0
-    cx = 1280.0
-    cy = 1278.0
-    output = "DP-2"
-    placement_height = 1440.0
-    placement_width = 2560.0
-    rotation = 0.0
-    type = "login_box"
+[lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+box_height = 196.0
+box_width = 832.0
+cx = 1280.0
+cy = 1278.0
+output = "DP-2"
+placement_height = 1440.0
+placement_width = 2560.0
+rotation = 0.0
+type = "login_box"
 
-        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
-        background_color = "surface_container"
-        background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
-        input_opacity = 1.0
-        input_radius = 6.0
-        layout = "regular"
-        show_caps_lock = true
-        show_keyboard_layout = true
-        show_login_button = true
-        show_media = true
-        show_media_controls = true
-        show_password_reveal = true
-        show_session_buttons = true
-        show_unlock_hint = true
-        show_weather = true
+[lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+background_color = "surface_container"
+background_opacity = 0.88
+background_radius = 12.0
+center_password_text = false
+input_opacity = 1.0
+input_radius = 6.0
+layout = "regular"
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = true
+show_media = true
+show_media_controls = true
+show_password_reveal = true
+show_session_buttons = true
+show_unlock_hint = true
+show_weather = true
 
-    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
-    box_height = 96.0
-    box_width = 208.0
-    cx = 1264.0
-    cy = 704.0
-    output = "DP-2"
-    placement_height = 1440.0
-    placement_width = 2560.0
-    rotation = 0.0
-    type = "clock"
+[lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+box_height = 96.0
+box_width = 208.0
+cx = 1280.0
+cy = 720.0
+output = "DP-2"
+placement_height = 1440.0
+placement_width = 2560.0
+rotation = 0.0
+type = "clock"
 
-        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
-        background = true
-        clock_style = "digital"
-        format = "{:%-I:%M %p}"
-        shadow = true
+[lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+background = true
+clock_style = "digital"
+format = "{:%-I:%M %p}"
+shadow = true
 
 [notification]
 background_opacity = 0.8499999810010195
@@ -133,15 +137,15 @@ font_family = "JetBrainsMono Nerd Font"
 polkit_agent = true
 time_format = "{:%I:%M %p}"
 
-    [shell.launcher]
-    app_grid = true
-    search_position = "top"
+[shell.launcher]
+app_grid = true
+search_position = "top"
 
-    [shell.panel]
-    open_near_click_control_center = true
-    polkit_placement = "floating"
-    polkit_position = "center"
-    transparency_mode = "soft"
+[shell.panel]
+open_near_click_control_center = true
+polkit_placement = "floating"
+polkit_position = "center"
+transparency_mode = "soft"
 
 [theme]
 builtin = "Rosé Pine"
@@ -149,40 +153,49 @@ community_palette = "Rose Pine Moon"
 mode = "dark"
 wallpaper_scheme = "faithful"
 
-    [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "kitty", "luciole", "niri", "umbriel" ]
-    community_ids = [
-        "claude-code",
-        "codex",
-        "opencode",
-        "pywalfox",
-        "obsidian",
-        "vscode",
-        "steam",
-        "fuzzel",
-        "bat",
-        "eza",
-        "lazygit",
-        "superfile",
-        "yazi"
-    ]
+[theme.templates]
+builtin_ids = [
+  "btop",
+  "gtk3",
+  "gtk4",
+  "ghostty",
+  "kitty",
+  "luciole",
+  "niri",
+  "umbriel",
+]
+community_ids = [
+  "claude-code",
+  "codex",
+  "opencode",
+  "pywalfox",
+  "obsidian",
+  "vscode",
+  "steam",
+  "fuzzel",
+  "bat",
+  "eza",
+  "lazygit",
+  "superfile",
+  "yazi",
+]
 
 [wallpaper]
 directory = "/home/juicygoose007/Pictures/wallpapers"
 directory_dark = "/home/juicygoose007/Pictures/wallpapers"
 directory_light = "/home/juicygoose007/Pictures/wallpapers"
 
-    [wallpaper.default]
-    path = "/home/juicygoose007/Pictures/wallpapers/lost-signal.jpg"
+[wallpaper.default]
+path = "/home/juicygoose007/Pictures/wallpapers/lost-signal.jpg"
 
-    [wallpaper.last]
-    path = "/home/juicygoose007/Pictures/wallpapers/lost-signal.jpg"
+[wallpaper.last]
+path = "/home/juicygoose007/Pictures/wallpapers/lost-signal.jpg"
 
-    [wallpaper.monitors.DP-1]
-    path = "/home/juicygoose007/Pictures/wallpapers/lost-signal.jpg"
+[wallpaper.monitors.DP-1]
+path = "/home/juicygoose007/Pictures/wallpapers/lost-signal.jpg"
 
-    [wallpaper.monitors.DP-2]
-    path = "/home/juicygoose007/Pictures/wallpapers/lost-signal.jpg"
+[wallpaper.monitors.DP-2]
+path = "/home/juicygoose007/Pictures/wallpapers/lost-signal.jpg"
 
 [weather]
 unit = "imperial"
@@ -194,3 +207,4 @@ label_source = "name"
 max_label_chars = 10
 occupied_color = "primary"
 style = "minimal"
+
