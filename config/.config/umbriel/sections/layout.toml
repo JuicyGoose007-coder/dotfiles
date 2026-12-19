@@ -4,13 +4,11 @@
 # ==============================================================================
 
 [layout]
-mode = "scrolling" 
 gap = 10                                  
 extent_presets = [0.33333, 0.5, 0.66667] 
 
 [layout.scrolling]
 default_extent_fraction = 0.5             # new columns start at half width
-center_focused = "never"                  
 
 # ------------------------------------------------------------------------------
 # Window frames
@@ -18,11 +16,9 @@ center_focused = "never"
 [appearance]
 border_width = 3        # focus-ring width 3
 corner_radius = 20      # geometry-corner-radius 20
-prefer_no_csd = true    # prefer-no-csd (apps skip their own title bars)
 
 # softness 30, offset 0/5, color #0007. Umbriel has no "spread".
 [appearance.shadow]
-enabled = true
 softness = 30
 offset_x = 0
 offset_y = 5

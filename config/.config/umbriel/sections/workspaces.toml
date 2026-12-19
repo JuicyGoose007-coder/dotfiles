@@ -8,13 +8,13 @@
 name = "Main"
 home_output = "DP-2"
 # home_output = "ASUSTek COMPUTER INC VG27A S5LMQS006449"
-order = 1
+order = 2
 
 [[workspace]]
 name = "Gaming"
 home_output = "DP-2"
 # home_output = "ASUSTek COMPUTER INC VG27A S5LMQS006449"
-order = 2
+order = 4
 
 # BenQ ZOWIE (side, left)
 [[workspace]]
@@ -27,4 +27,4 @@ order = 1
 name = "Side"
 home_output = "DP-1"
 # home_output = "BNQ ZOWIE XL LCD HAJ02245SL0"
-order = 2
+order = 3
